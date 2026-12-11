@@ -30,7 +30,7 @@
 /* Naranja de Login ("INGRESAR"): imagen naranja + borde #ffc6b2, radio 25 */
 .orange {
   color: var(--c-white);
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 34.847px;
   padding: 0 20px;
   border: 2px solid var(--c-pill-border);
@@ -45,7 +45,7 @@
 .authBlack {
   color: var(--c-white);
   background: var(--c-black);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 35px;
   padding: 0 8px;
   border-radius: var(--r-pill-auth);
@@ -58,7 +58,7 @@
 .danger {
   border-radius: var(--r-pill);
   padding: 10px 18px;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
 }
 .primary {
@@ -88,13 +88,13 @@
 .sm.primary,
 .sm.outline,
 .sm.danger {
-  font-size: 12px;
+  font-size: var(--fs-12);
   padding: 6px 12px;
 }
 .lg.primary,
 .lg.outline,
 .lg.danger {
-  font-size: 16px;
+  font-size: var(--fs-16);
   padding: 14px 18px;
 }
 /* Botones de formularios (CANCELAR / SOLICITAR TURNO): padding 13 12 */
@@ -112,6 +112,6 @@
 .xl.primary,
 .xl.outline,
 .xl.danger {
-  font-size: 20px;
+  font-size: var(--fs-20);
   padding: 18px 10px;
 }

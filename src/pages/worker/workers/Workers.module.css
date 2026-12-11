@@ -56,7 +56,7 @@ div.stackFilters > * {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
@@ -66,7 +66,7 @@ div.stackFilters > * {
   color: var(--c-muted);
 }
 .dato {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 500;
   color: var(--c-title);
@@ -84,14 +84,14 @@ div.stackFilters > * {
   gap: 8px;
 }
 .roleLabel {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
 }
 .self {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-muted);
 }
 .buttons {
@@ -108,7 +108,7 @@ div.stackFilters > * {
   opacity: 0.3;
 }
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -146,13 +146,13 @@ div.stackFilters > * {
   width: 560px;
 }
 .formTitle {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
 }
 .subtitle {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   color: var(--c-muted);
 }
@@ -165,8 +165,8 @@ div.stackFilters > * {
   min-width: 0;
 }
 .hint {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-muted);
 }
 /* Aviso de error (W2b): rosa con borde rojo */
@@ -178,13 +178,13 @@ div.stackFilters > * {
   background: #fde7ea;
   border: 1px solid var(--c-red);
   border-radius: 10px;
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-title);
 }
 .banner strong {
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--fs-13);
+  line-height: calc(var(--fs-13) * 16 / 13);
   color: var(--c-red);
 }
 .formButtons {
@@ -206,5 +206,12 @@ div.stackFilters > * {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+  }
+}
+
+/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
+@media (min-width: 1024px) {
+  .pagination {
+    margin-top: 0;
   }
 }

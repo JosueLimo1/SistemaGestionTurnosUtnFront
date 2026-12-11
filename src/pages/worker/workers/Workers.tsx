@@ -87,13 +87,13 @@ export default function Workers() {
     <main className={styles.main}>
       <div className={styles.topActions}>
         <Button variant="primary" className={styles.newBtn} onClick={() => navigate('/worker/workers/nuevo')}>
-          + REGISTRAR NUEVO WORKER
+          + REGISTRAR NUEVO TRABAJADOR
         </Button>
       </div>
 
       <FilterPanel
-        title="Filtrar Workers"
-        count={list.loading && !list.data ? 'Buscando…' : `${total} ${total === 1 ? 'worker encontrado' : 'workers encontrados'}`}
+        title="Filtrar Trabajadores"
+        count={list.loading && !list.data ? 'Buscando…' : `${total} ${total === 1 ? 'trabajador encontrado' : 'trabajadores encontrados'}`}
         onClear={clear}
         onApply={() => apply()}
       >
@@ -112,7 +112,7 @@ export default function Workers() {
             onChange={(e) => setDraft({ ...draft, role: e.target.value as Filters['role'] })}
             options={[
               { value: 'ADMIN', label: 'Administrador' },
-              { value: 'WORKER', label: 'Worker' },
+              { value: 'WORKER', label: 'Trabajador' },
             ]}
           />
         </FilterRow>
@@ -122,8 +122,8 @@ export default function Workers() {
 
       {!list.loading && items.length === 0 ? (
         <EmptyState
-          title="NO SE ENCONTRARON WORKERS"
-          text="No hay workers que coincidan con los filtros aplicados. Probá con otro nombre o limpiá los filtros."
+          title="NO SE ENCONTRARON TRABAJADORES"
+          text="No hay trabajadores que coincidan con los filtros aplicados. Probá con otro nombre o limpiá los filtros."
           action={
             <Button variant="outline" block onClick={clear}>
               LIMPIAR FILTROS
@@ -195,17 +195,17 @@ export default function Workers() {
 
       {/* W4 · Dar rol de administrador */}
       <Modal open={dialog?.kind === 'grant'} onClose={() => !saving && setDialog(null)} title="DAR ROL DE ADMINISTRADOR" tone="orange">
-        <p className={styles.question}>¿Querés darle el rol de Administrador a este worker?</p>
+        <p className={styles.question}>¿Querés darle el rol de Administrador a este trabajador?</p>
         {w && (
           <ModalSummary
             rows={[
-              ['Worker', who],
+              ['Trabajador', who],
               ['Email', w.email],
               ['Rol actual', roleLabel(w)],
             ]}
           />
         )}
-        <ModalNote>Va a poder registrar y eliminar workers, y dar o quitar el rol de Administrador.</ModalNote>
+        <ModalNote>Va a poder registrar y eliminar trabajadores, y dar o quitar el rol de Administrador.</ModalNote>
         <ModalActions>
           <Button variant="outline" size="modal" onClick={() => setDialog(null)} disabled={saving}>
             VOLVER
@@ -223,11 +223,11 @@ export default function Workers() {
 
       {/* W5 · Quitar rol de administrador */}
       <Modal open={dialog?.kind === 'revoke'} onClose={() => !saving && setDialog(null)} title="QUITAR ROL DE ADMINISTRADOR" tone="red">
-        <p className={styles.question}>¿Querés quitarle el rol de Administrador a este worker?</p>
+        <p className={styles.question}>¿Querés quitarle el rol de Administrador a este trabajador?</p>
         {w && (
           <ModalSummary
             rows={[
-              ['Worker', who],
+              ['Trabajador', who],
               ['Email', w.email],
               ['Rol actual', roleLabel(w)],
             ]}
@@ -235,8 +235,8 @@ export default function Workers() {
         )}
         <ModalNote>
           {w?.id === me.id
-            ? 'Vas a seguir siendo worker, pero ya no vas a poder gestionar workers ni roles.'
-            : 'Va a seguir siendo worker, pero ya no va a poder gestionar workers ni roles.'}
+            ? 'Vas a seguir siendo trabajador, pero ya no vas a poder gestionar trabajadores ni roles.'
+            : 'Va a seguir siendo trabajador, pero ya no va a poder gestionar trabajadores ni roles.'}
         </ModalNote>
         <ModalActions>
           <Button variant="primary" size="modal" onClick={() => setDialog(null)} disabled={saving}>
@@ -255,16 +255,16 @@ export default function Workers() {
 
       {/* W5b · Último administrador */}
       <Modal open={dialog?.kind === 'lastAdmin'} onClose={() => setDialog(null)} title="NO SE PUEDE QUITAR EL ROL" tone="red">
-        <p className={styles.question}>Este worker es el único Administrador del sistema.</p>
+        <p className={styles.question}>Este trabajador es el único Administrador del sistema.</p>
         {w && (
           <ModalSummary
             rows={[
-              ['Worker', who],
+              ['Trabajador', who],
               ['Administradores', String(adminCount)],
             ]}
           />
         )}
-        <ModalNote>Siempre tiene que haber al menos un Administrador. Primero dale el rol a otro worker y después quitáselo a este.</ModalNote>
+        <ModalNote>Siempre tiene que haber al menos un Administrador. Primero dale el rol a otro trabajador y después quitáselo a este.</ModalNote>
         <ModalActions>
           <Button variant="primary" size="modal" block onClick={() => setDialog(null)}>
             ENTENDIDO
@@ -273,18 +273,18 @@ export default function Workers() {
       </Modal>
 
       {/* W6 · Eliminar worker */}
-      <Modal open={dialog?.kind === 'delete'} onClose={() => !saving && setDialog(null)} title="ELIMINAR WORKER" tone="red">
-        <p className={styles.question}>¿Estás seguro de que querés eliminar este worker?</p>
+      <Modal open={dialog?.kind === 'delete'} onClose={() => !saving && setDialog(null)} title="ELIMINAR TRABAJADOR" tone="red">
+        <p className={styles.question}>¿Estás seguro de que querés eliminar este trabajador?</p>
         {w && (
           <ModalSummary
             rows={[
-              ['Worker', who],
+              ['Trabajador', who],
               ['Email', w.email],
               ['Rol', roleLabel(w)],
             ]}
           />
         )}
-        <ModalNote>Esta acción no se puede deshacer. El worker ya no va a poder ingresar al sistema.</ModalNote>
+        <ModalNote>Esta acción no se puede deshacer. El trabajador ya no va a poder ingresar al sistema.</ModalNote>
         <ModalActions>
           <Button variant="primary" size="modal" onClick={() => setDialog(null)} disabled={saving}>
             VOLVER
@@ -293,7 +293,7 @@ export default function Workers() {
             variant="danger"
             size="modal"
             disabled={saving}
-            onClick={() => w && void run(() => api.workers.remove(w.id, me.id), 'WORKER ELIMINADO', w.name, 'red')}
+            onClick={() => w && void run(() => api.workers.remove(w.id, me.id), 'TRABAJADOR ELIMINADO', w.name, 'red')}
           >
             CONFIRMAR ELIMINACIÓN
           </Button>

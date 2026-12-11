@@ -31,13 +31,13 @@
   width: 560px;
 }
 .title {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
 }
 .subtitle {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   color: var(--c-muted);
 }
@@ -46,8 +46,8 @@
   border: 1px solid var(--c-red);
   border-radius: var(--r-chip);
   background: rgba(222, 6, 32, 0.08);
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--fs-13);
+  line-height: calc(var(--fs-13) * 16 / 13);
   color: var(--c-title);
 }
 .desc textarea {
@@ -75,7 +75,7 @@
   background: var(--c-white);
   border: 1px solid var(--c-border-soft);
   border-radius: var(--r-chip);
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .dateBoxError {
   border-color: var(--c-red);
@@ -98,14 +98,14 @@
   justify-content: center;
 }
 .fieldError {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   font-weight: 600;
   color: var(--c-red);
 }
 .hint {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-muted);
 }
 .buttons {
@@ -116,7 +116,7 @@
   flex: 1 0 0;
 }
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -131,7 +131,7 @@
 /* Tiempo por turno y cupo calculado */
 .unit {
   padding-right: 12px;
-  font-size: 12px;
+  font-size: var(--fs-12);
   font-weight: 800;
   color: var(--c-muted);
 }
@@ -145,13 +145,13 @@
   background: var(--bg-row);
 }
 .capacityValue {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-black);
 }
 .capacityDetail {
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--fs-13);
+  line-height: calc(var(--fs-13) * 16 / 13);
   color: var(--c-muted);
 }

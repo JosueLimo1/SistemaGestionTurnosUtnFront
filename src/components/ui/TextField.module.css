@@ -6,7 +6,7 @@
 }
 .label {
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 16px;
   color: var(--c-black);
   text-transform: uppercase;
@@ -18,7 +18,7 @@
   border: 1px solid var(--c-border-input);
   border-radius: var(--r-input);
   background: var(--c-white);
-  font-size: 16px;
+  font-size: var(--fs-16);
   color: var(--c-title);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -31,8 +31,8 @@
   border-color: var(--c-red);
 }
 .error {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 16 / 12);
   color: var(--c-red);
   font-weight: 500;
 }

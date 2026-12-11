@@ -32,13 +32,13 @@
   width: 560px;
 }
 .title {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
 }
 .subtitle {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   color: var(--c-muted);
 }
@@ -48,8 +48,8 @@
   border: 1px solid var(--c-red);
   border-radius: var(--r-chip);
   background: rgba(222, 6, 32, 0.08);
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--fs-13);
+  line-height: calc(var(--fs-13) * 16 / 13);
   color: var(--c-title);
 }
 .descField textarea {
@@ -64,14 +64,14 @@
   gap: 12px;
 }
 .fieldError {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   font-weight: 600;
   color: var(--c-red);
 }
 .hint {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-muted);
 }
 .buttons {
@@ -93,21 +93,21 @@
   gap: 12px;
 }
 .row dt {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 700;
   color: var(--c-muted);
 }
 .row dd {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 500;
   color: var(--c-title);
   text-align: right;
 }
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);

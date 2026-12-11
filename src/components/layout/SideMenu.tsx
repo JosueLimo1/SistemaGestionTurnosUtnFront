@@ -69,7 +69,7 @@ export function SideMenu({ role, open, onClose, panel, onPanel }: Props) {
             ['Nombre', user.worker.name],
             ['Legajo', String(user.worker.legajo)],
             ['Mail', user.worker.email],
-            ['Rol', user.worker.isAdmin ? 'Administrador' : 'Worker'],
+            ['Rol', user.worker.isAdmin ? 'Administrador' : 'Trabajador'],
           ]
         : [];
 

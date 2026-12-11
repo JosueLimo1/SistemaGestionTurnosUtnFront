@@ -31,20 +31,20 @@
 .dateRow {
   display: flex;
   justify-content: space-between;
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
 }
 .note {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
   text-align: center;
 }
 .dato {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 500;
   color: var(--c-title);
@@ -61,7 +61,7 @@
   margin-top: auto;
 }
 .statusLabel {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -75,7 +75,7 @@
   background: var(--c-black);
   box-shadow: var(--sh-btn);
   color: var(--c-white);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 700;
   text-decoration: none;
@@ -92,5 +92,12 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+  }
+}
+
+/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
+@media (min-width: 1024px) {
+  .pagination {
+    margin-top: 0;
   }
 }

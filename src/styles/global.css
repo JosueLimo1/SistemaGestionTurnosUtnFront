@@ -7,6 +7,11 @@
   box-sizing: border-box;
 }
 
+/* Escala de escritorio. Ojo: con zoom, 100vh también se achica; usar calc(100vh / var(--ui-scale)). */
+html {
+  zoom: var(--ui-scale);
+}
+
 html,
 body,
 #root {

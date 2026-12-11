@@ -13,7 +13,7 @@
   border: 2px solid var(--c-border-input);
   border-right-width: 1px;
   border-radius: 8px 0 0 8px;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 21px;
   font-weight: 500;
   color: var(--c-title);
@@ -55,7 +55,7 @@
   background: var(--c-black);
   border: 1px solid var(--c-black);
   border-radius: 17px;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   color: var(--c-white);
   white-space: nowrap;

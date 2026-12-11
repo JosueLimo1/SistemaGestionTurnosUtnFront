@@ -27,7 +27,7 @@
   box-shadow: var(--sh-card);
 }
 .name {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
@@ -49,8 +49,8 @@
   text-align: left;
 }
 .modalError {
-  font-size: 13px;
-  line-height: 17px;
+  font-size: var(--fs-13);
+  line-height: calc(var(--fs-13) * 17 / 13);
   font-weight: 600;
   color: var(--c-red);
 }
@@ -69,5 +69,12 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
+@media (min-width: 1024px) {
+  .pagination {
+    margin-top: 0;
   }
 }

@@ -27,7 +27,7 @@ export function StudentLayout() {
 
 export function WorkerLayout() {
   return (
-    <div className={`bg-app ${styles.page}`}>
+    <div className={`bg-worker ${styles.page}`}>
       <WorkerHeader />
       <div className={styles.content}>
         <Outlet />

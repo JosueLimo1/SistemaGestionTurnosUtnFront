@@ -222,7 +222,7 @@ export function WorkerHeader() {
       <div className={styles.logoRow}>
         <Logo />
       </div>
-      <nav ref={navRef} className={`${styles.nav} ${styles.workerNav}`} aria-label="Navegación del worker">
+      <nav ref={navRef} className={`${styles.nav} ${styles.workerNav}`} aria-label="Navegación del trabajador">
         {WORKER_SECTIONS.map((s) => {
           const active = pathname.startsWith(s.base);
           const open = openSection === s.label;
@@ -288,7 +288,7 @@ export function WorkerHeader() {
                   className={`${styles.segment} ${pathname.startsWith('/worker/workers') ? styles.segmentActive : ''}`}
                   onClick={() => navigate('/worker/workers')}
                 >
-                  GESTIÓN DE WORKERS
+                  GESTIÓN DE TRABAJADORES
                 </button>
               )}
               <button type="button" role="menuitem" className={styles.segment} onClick={() => { setMenuOpen(false); setPasswordOpen(true); }}>

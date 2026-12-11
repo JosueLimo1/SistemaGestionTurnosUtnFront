@@ -63,8 +63,8 @@ export default function WorkerNuevo() {
 
   const dataCard = (
     <section className={`${styles.formCard} ${styles.formLeft}`}>
-      <h1 className={styles.formTitle}>REGISTRAR NUEVO WORKER</h1>
-      <p className={styles.subtitle}>Completá los datos del nuevo worker. Se va a crear su usuario para ingresar al sistema.</p>
+      <h1 className={styles.formTitle}>REGISTRAR NUEVO TRABAJADOR</h1>
+      <p className={styles.subtitle}>Completá los datos del nuevo trabajador. Se va a crear su usuario para ingresar al sistema.</p>
       {banner}
       <div className={styles.pair}>
         <Input label="Nombre *" placeholder="Ej: Tomás" value={form.firstName} onChange={set('firstName')} error={errors.firstName} autoFocus />
@@ -92,17 +92,17 @@ export default function WorkerNuevo() {
         value={form.password}
         onChange={set('password')}
         error={errors.password}
-        help={errors.password ? undefined : 'Mínimo 8 caracteres, con letras y números. El worker la puede cambiar después.'}
+        help={errors.password ? undefined : 'Mínimo 8 caracteres, con letras y números. El trabajador la puede cambiar después.'}
       />
       <Checkbox label="Otorgar rol de Administrador" checked={form.isAdmin} onChange={(e) => setForm((f) => ({ ...f, isAdmin: e.target.checked }))} />
-      <p className={styles.hint}>Le vamos a enviar un mail al nuevo worker para que verifique su cuenta antes de ingresar.</p>
+      <p className={styles.hint}>Le vamos a enviar un mail al nuevo trabajador para que verifique su cuenta antes de ingresar.</p>
       {error && !banner && <FormError>{error}</FormError>}
       <div className={styles.formButtons}>
         <Button variant="outline" size="tall" onClick={() => navigate('/worker/workers')} disabled={saving}>
           CANCELAR
         </Button>
         <Button variant="primary" size="tall" type="submit" disabled={saving}>
-          {saving ? 'REGISTRANDO…' : 'REGISTRAR WORKER'}
+          {saving ? 'REGISTRANDO…' : 'REGISTRAR TRABAJADOR'}
         </Button>
       </div>
     </section>
@@ -116,8 +116,8 @@ export default function WorkerNuevo() {
       </form>
 
       {/* W3 · Worker registrado */}
-      <Modal open={!!created} title="WORKER REGISTRADO" tone="orange">
-        <p className={styles.question}>El worker se registró correctamente.</p>
+      <Modal open={!!created} title="TRABAJADOR REGISTRADO" tone="orange">
+        <p className={styles.question}>El trabajador se registró correctamente.</p>
         {created && (
           <ModalSummary
             rows={[

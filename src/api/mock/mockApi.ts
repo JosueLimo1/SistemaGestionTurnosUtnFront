@@ -633,14 +633,14 @@ export const mockApi: Api = {
       if (!req.firstName.trim()) fieldErrors.firstName = 'El nombre es obligatorio.';
       if (!req.lastName.trim()) fieldErrors.lastName = 'El apellido es obligatorio.';
       if (!Number.isInteger(req.legajo) || req.legajo <= 0) fieldErrors.legajo = 'El legajo es obligatorio.';
-      else if (d.workers.some((w) => w.isActive && w.legajo === req.legajo)) fieldErrors.legajo = 'Ya existe un worker con este legajo.';
+      else if (d.workers.some((w) => w.isActive && w.legajo === req.legajo)) fieldErrors.legajo = 'Ya existe un trabajador con este legajo.';
       if (!email) fieldErrors.email = 'El email institucional es obligatorio.';
       else if (!/^[^@\s]+@([a-z0-9-]+\.)*utn\.edu\.ar$/.test(email)) fieldErrors.email = 'Ingresá un email institucional (@frt.utn.edu.ar).';
       else if (d.workers.some((w) => w.isActive && w.email === email))
         fieldErrors.email = 'Ya existe un usuario registrado con este email.';
       if (req.password.length < 8 || !/[a-z]/i.test(req.password) || !/\d/.test(req.password))
         fieldErrors.password = 'Mínimo 8 caracteres, con letras y números.';
-      if (Object.keys(fieldErrors).length) throw new ApiError('No se pudo registrar el worker', 400, 'VALIDATION', fieldErrors);
+      if (Object.keys(fieldErrors).length) throw new ApiError('No se pudo registrar el trabajador', 400, 'VALIDATION', fieldErrors);
       const worker = {
         id: newId(),
         name: `${req.lastName.trim()}, ${req.firstName.trim()}`.toUpperCase(),
@@ -659,9 +659,9 @@ export const mockApi: Api = {
     },
     async setAdmin(id, isAdmin) {
       const d = db();
-      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el worker');
+      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el trabajador');
       if (!isAdmin && w.isAdmin && d.workers.filter((x) => x.isActive && x.isAdmin).length <= 1) {
-        throw new ApiError('Este worker es el único Administrador del sistema.', 409, 'LAST_ADMIN');
+        throw new ApiError('Este trabajador es el único Administrador del sistema.', 409, 'LAST_ADMIN');
       }
       w.isAdmin = isAdmin;
       persist();
@@ -669,7 +669,7 @@ export const mockApi: Api = {
     },
     async remove(id, actingWorkerId) {
       const d = db();
-      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el worker');
+      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el trabajador');
       if (w.id === actingWorkerId) throw new ApiError('No podés eliminar tu propia cuenta.', 409, 'SELF_DELETE');
       if (w.isAdmin && d.workers.filter((x) => x.isActive && x.isAdmin).length <= 1) {
         throw new ApiError('No se puede eliminar al único Administrador del sistema.', 409, 'LAST_ADMIN');
@@ -681,7 +681,7 @@ export const mockApi: Api = {
     },
     async changePassword(id, current, next) {
       const d = db();
-      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el worker');
+      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el trabajador');
       const key = `WORKER:${w.legajo}`;
       if (d.passwords[key] !== current) throw new ApiError('La contraseña actual no es correcta.', 400, 'WRONG_PASSWORD');
       if (next.length < 8 || !/[a-z]/i.test(next) || !/\d/.test(next)) throw new ApiError('La nueva contraseña debe tener mínimo 8 caracteres, con letras y números.', 400);

@@ -15,7 +15,7 @@
   gap: 12px;
 }
 .filtersTitle {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
@@ -37,7 +37,7 @@
   width: 100%;
 }
 .count {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 700;
   color: var(--c-title);
@@ -76,7 +76,7 @@
   border: 1px solid var(--c-border-soft);
   border-radius: var(--r-chip);
   text-align: left;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
 }
 .dateInput:focus-visible,
@@ -116,12 +116,12 @@
   padding: 10px 6px 4px;
 }
 .popLabel {
-  font-size: 11px;
+  font-size: var(--fs-11);
   font-weight: 800;
   color: var(--c-muted);
 }
 .popValue {
-  font-size: 16px;
+  font-size: var(--fs-16);
   font-weight: 700;
   color: var(--c-black);
 }
@@ -134,14 +134,14 @@
   padding: 4px 10px;
   border: 1px solid var(--c-black);
   border-radius: var(--r-chip);
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
   white-space: nowrap;
 }
 .chipSm {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
 }
 
@@ -168,7 +168,7 @@
   border: 1px solid var(--c-border-soft);
   border-radius: var(--r-page-btn);
   background: var(--c-white);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   color: var(--c-black);
 }
@@ -189,7 +189,7 @@ button.pageBtn:hover:not(:disabled):not(.pageActive) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--fs-14);
   color: var(--c-muted);
 }
 .pageSelect {
@@ -207,14 +207,14 @@ button.pageBtn:hover:not(:disabled):not(.pageActive) {
   border: 0;
   background: transparent;
   padding: 9px 26px 9px 11px;
-  font-size: 14px;
+  font-size: var(--fs-14);
   color: var(--c-black);
   cursor: pointer;
 }
 .pageSelect span {
   position: absolute;
   right: 10px;
-  font-size: 10px;
+  font-size: var(--fs-10);
   color: var(--c-black);
   pointer-events: none;
 }
@@ -238,13 +238,13 @@ button.pageBtn:hover:not(:disabled):not(.pageActive) {
   text-align: center;
 }
 .emptyTitle {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
 }
 .emptyText {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 500;
   color: var(--c-muted);

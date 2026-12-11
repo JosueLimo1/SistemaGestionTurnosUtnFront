@@ -31,19 +31,19 @@
 .dateRow {
   display: flex;
   justify-content: space-between;
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
 }
 .title {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
 }
 .dato {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 500;
   color: var(--c-title);
@@ -66,7 +66,7 @@
   margin-top: auto;
 }
 .statusLabel {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -84,13 +84,13 @@
   opacity: 0.3;
 }
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
 }
 .modalError {
-  font-size: 13px;
+  font-size: var(--fs-13);
   font-weight: 600;
   color: var(--c-red);
 }
@@ -103,5 +103,12 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+  }
+}
+
+/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
+@media (min-width: 1024px) {
+  .pagination {
+    margin-top: 0;
   }
 }

@@ -1,6 +1,7 @@
 /*
  * Tokens de diseño extraídos del Figma "Pages" (Sistema de Gestión de Turnos UTN FRT).
- * Todos los valores son los del archivo de diseño; no los "redondees" a ojo.
+ * Los valores de este primer bloque son los del archivo de diseño (y los que usa el celular);
+ * no los "redondees" a ojo. El ajuste de proporciones de escritorio está al final del archivo.
  */
 :root {
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -10,6 +11,25 @@
   --c-title: #221e20;
   --c-muted: #54555a;
   --c-calendar-text: #292a34;
+
+  /*
+   * Tamaños de letra. El número es el tamaño del Figma, que es el que se ve en celular.
+   * En escritorio se reducen a seis (14, 16, 18, 20, 24 y 32): ver el bloque del final.
+   */
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-22: 22px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+  --fs-56: 56px;
 
   /* Acentos */
   --c-accent: #fc4914;
@@ -27,6 +47,7 @@
 
   /* Superficies */
   --bg-page: #f8f8f8;
+  --bg-worker: #ededed;         /* fondo liso de todas las pantallas del worker (sin degradado) */
   --bg-header: rgba(255, 255, 255, 0.85);
   --bg-card: rgba(255, 255, 255, 0.7);
   --bg-row: rgba(239, 239, 239, 0.73);
@@ -37,10 +58,15 @@
   --sh-card: 0 0 16.3px 0 rgba(82, 82, 82, 0.65);
   --sh-btn: 0 0 6px 0 rgba(82, 82, 82, 0.65);
   --sh-pagination: 0 0 6px 0 rgba(82, 82, 82, 0.65);
+  --sh-filter: 0 0 9.9px 0 rgba(82, 82, 82, 0.65);
+  --sh-total: 0 0 8px #2d2d2c, inset 0 0 8px #2d2c2c;
+  --sh-drop-row: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+  --sh-drop-news-btn: drop-shadow(0 5.867px 2.933px rgba(0, 0, 0, 0.25));
   --sh-drop-black-btn: drop-shadow(0 5.467px 2.733px rgba(0, 0, 0, 0.25));
 
   /* Radios */
   --r-card: 32px;
+  --r-popover: 23px;
   --r-pill: 22px;
   --r-pill-auth: 20.5px;
   --r-nav: 25px;
@@ -53,4 +79,54 @@
   /* Layout */
   --header-h: 134px;
   --bp-desktop: 1024px; /* referencia: los @media usan min-width: 1024px */
+
+  /*
+   * Márgenes de página en escritorio (px del Figma, antes de la escala). El contenido y el
+   * menú del encabezado comparten el mismo ancho, así los bordes quedan alineados.
+   */
+  --page-max: 1340px;   /* ancho útil: frame de 1440 menos 50 por lado */
+  --page-gutter: 50px;  /* margen lateral mínimo */
+  --page-top: 28px;     /* aire entre el encabezado y la primera card */
+  --page-bottom: 40px;
+  --page-gap: 20px;     /* separación entre cards apiladas */
+
+  /* Escala general de la interfaz (1 = tamaño del Figma) */
+  --ui-scale: 1;
+}
+
+/*
+ * Proporciones de escritorio. Todo se achica junto con --ui-scale (se aplica como zoom en
+ * global.css), así que los px de los componentes siguen siendo los del Figma.
+ */
+@media (min-width: 1024px) {
+  :root {
+    --ui-scale: 0.85;
+
+    /* Nada por debajo de 14 px: con la escala quedaría ilegible */
+    --fs-10: 14px;
+    --fs-11: 14px;
+    --fs-12: 14px;
+    --fs-13: 14px;
+    --fs-15: 16px;
+    --fs-22: 20px;
+    --fs-28: 24px;
+    --fs-56: 32px;
+
+    /* Sombras suaves */
+    --sh-header: 0 2px 12px 0 rgba(0, 0, 0, 0.12);
+    --sh-card: 0 2px 14px 0 rgba(60, 60, 60, 0.18);
+    --sh-btn: 0 1px 4px 0 rgba(60, 60, 60, 0.2);
+    --sh-pagination: 0 1px 6px 0 rgba(60, 60, 60, 0.18);
+    --sh-filter: var(--sh-card);
+    --sh-total: 0 1px 6px 0 rgba(60, 60, 60, 0.2);
+    --sh-drop-row: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+    --sh-drop-news-btn: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+    --sh-drop-black-btn: var(--sh-drop-news-btn);
+
+    /* Esquinas menos redondas */
+    --r-card: 20px;
+    --r-popover: 20px;
+
+    --header-h: 106px;
+  }
 }

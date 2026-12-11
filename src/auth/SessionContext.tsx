@@ -94,6 +94,6 @@ export function useStudent() {
 /** Worker logueado (solo usar dentro de rutas protegidas del worker). */
 export function useWorker() {
   const { user } = useSession();
-  if (user?.role !== 'WORKER') throw new Error('No hay un worker en sesión');
+  if (user?.role !== 'WORKER') throw new Error('No hay un trabajador en sesión');
   return user.worker;
 }

@@ -24,7 +24,7 @@
   gap: 20px;
 }
 .filterTitle {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 35px;
   font-weight: 700;
   color: var(--c-title);
@@ -37,7 +37,7 @@
   background: var(--c-white);
   border: 2px solid #aeaeae;
   border-radius: 13px;
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 34.847px;
   font-weight: 700;
   color: var(--c-black);
@@ -59,7 +59,7 @@ button.boxBtn:hover {
   border: 0;
   border-right: 2px solid #b3b3b3;
   background: var(--c-white);
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 18px;
   font-weight: 600;
   color: var(--c-black);
@@ -109,7 +109,7 @@ button.boxBtn:hover {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 21px;
   font-weight: 500;
   color: #323639;
@@ -134,8 +134,8 @@ button.boxBtn:hover {
 .selectHelp {
   display: flex;
   gap: 4px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 16 / 12);
   font-weight: 500;
   color: #757d82;
 }
@@ -156,7 +156,7 @@ button.boxBtn:hover {
   border-radius: 25px;
   background: var(--c-white);
   box-shadow: inset 0 0 0 1.5px var(--c-black);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 700;
   white-space: nowrap;
@@ -190,7 +190,7 @@ button.boxBtn:hover {
   transform: rotate(180deg);
 }
 .navLabel {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 35px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -223,7 +223,7 @@ button.boxBtn:hover {
   opacity: 0.7;
 }
 .cardTitle {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 35px;
   font-weight: 700;
   color: var(--c-black);
@@ -244,8 +244,8 @@ button.boxBtn:hover {
   border: 0;
   border-radius: var(--r-chip);
   background: var(--bg-row);
-  box-shadow: 0 0 8px #2d2d2c, inset 0 0 8px #2d2c2c;
-  font-size: 24px;
+  box-shadow: var(--sh-total);
+  font-size: var(--fs-24);
   line-height: 35px;
   font-weight: 800;
   color: var(--c-title);
@@ -277,13 +277,13 @@ button.boxBtn:hover {
   filter: brightness(1.15);
 }
 .darkLabel {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 22px;
   font-weight: 800;
   white-space: nowrap;
 }
 .darkValue {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 35px;
   font-weight: 700;
 }
@@ -293,12 +293,12 @@ button.boxBtn:hover {
   background: var(--c-white);
 }
 .darkPct {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 18px;
   font-weight: 800;
 }
 .noData {
-  font-size: 14px;
+  font-size: var(--fs-14);
   font-weight: 600;
   color: var(--c-muted);
 }
@@ -317,7 +317,7 @@ button.boxBtn:hover {
   background: var(--bg-card);
   border-radius: var(--r-card);
   box-shadow: var(--sh-card);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 21px;
   color: var(--c-black);
 }
@@ -346,19 +346,19 @@ button.boxBtn:hover {
   height: auto;
 }
 .chartAxis {
-  font-size: 12px;
+  font-size: var(--fs-12);
   fill: var(--c-muted);
 }
 .chartValue {
-  font-size: 12px;
+  font-size: var(--fs-12);
   fill: var(--c-black);
 }
 .chartLegend {
-  font-size: 12px;
+  font-size: var(--fs-12);
   fill: var(--c-muted);
 }
 .extreme {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 21px;
   font-weight: 500;
 }
@@ -387,7 +387,7 @@ button.boxBtn:hover {
   background: rgba(252, 73, 20, 0.12);
 }
 .rowLabel {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 35px;
   font-weight: 500;
   color: var(--c-black);
@@ -418,21 +418,21 @@ button.boxBtn:hover {
 }
 .rowPct {
   width: 34px;
-  font-size: 12px;
-  line-height: 28px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 28 / 12);
   font-weight: 600;
   color: var(--c-black);
 }
 .rowValue {
   min-width: 27px;
   text-align: right;
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-black);
 }
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
 }

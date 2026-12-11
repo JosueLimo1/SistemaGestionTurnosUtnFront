@@ -31,7 +31,7 @@
 .dateRow {
   display: flex;
   justify-content: space-between;
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
@@ -40,13 +40,13 @@
   color: var(--c-muted);
 }
 .name {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
 }
 .dato {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 500;
   color: var(--c-title);
@@ -61,7 +61,7 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 23px;
 }
 .chips {
@@ -75,8 +75,8 @@
   border: 1px solid var(--c-border-strong);
   border-radius: 8px;
   background: var(--c-white);
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   font-weight: 600;
   color: var(--c-title);
   white-space: nowrap;
@@ -84,7 +84,7 @@
 .noteChipBig {
   padding: 6px 12px;
   border-radius: var(--r-chip);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
 }
 .occ {
@@ -115,7 +115,7 @@
   margin-top: auto;
 }
 .statusLabel {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -135,7 +135,7 @@
 
 /* Modales */
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -148,8 +148,8 @@
   text-align: left;
 }
 .modalLabel {
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--fs-13);
+  line-height: calc(var(--fs-13) * 16 / 13);
   font-weight: 700;
   color: var(--c-black);
 }
@@ -159,7 +159,7 @@
   border: 1px solid var(--c-border-soft);
   border-radius: var(--r-chip);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 20px;
   color: var(--c-title);
   resize: vertical;
@@ -169,7 +169,7 @@
   border-color: var(--c-accent);
 }
 .modalError {
-  font-size: 13px;
+  font-size: var(--fs-13);
   font-weight: 600;
   color: var(--c-red);
 }
@@ -183,5 +183,12 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+  }
+}
+
+/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
+@media (min-width: 1024px) {
+  .pagination {
+    margin-top: 0;
   }
 }

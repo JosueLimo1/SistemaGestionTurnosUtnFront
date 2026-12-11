@@ -56,7 +56,7 @@
   padding: 0 20px;
   border: 0;
   background: transparent;
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 34.847px;
   font-weight: 600;
   color: var(--c-black);
@@ -87,13 +87,13 @@
   border-radius: var(--r-nav);
   background: url('../../assets/pill-naranja.png') center / cover no-repeat, var(--c-accent-alt);
   color: var(--c-white);
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 34.847px;
   font-weight: 600;
 }
 .muted {
   color: var(--c-muted);
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .list {
   margin: 0;
@@ -104,7 +104,7 @@
   flex-direction: column;
   gap: 8px;
   text-align: left;
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .list li {
   padding: 10px 12px;
@@ -121,11 +121,11 @@
 }
 .faq dt {
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--fs-15);
 }
 .faq dd {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: var(--fs-14);
   color: var(--c-muted);
 }
 @keyframes fade {

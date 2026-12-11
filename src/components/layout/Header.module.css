@@ -14,7 +14,9 @@
 @media (min-width: 1024px) {
   /* El fondo ocupa todo el ancho; la navegación se alinea con el contenido (máx. 1440). */
   .header {
-    padding: 15px max(20px, calc((100% - 1400px) / 2));
+    gap: 8px;
+    /* Mismos bordes que el contenido de la página */
+    padding: 12px max(var(--page-gutter), calc((100% - var(--page-max)) / 2));
   }
 }
 
@@ -41,7 +43,7 @@
 
 .itemText {
   position: relative;
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 34.847px;
   white-space: nowrap;
 }
@@ -211,7 +213,7 @@
   border: 0;
   background: var(--c-white);
   color: var(--c-black);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 600;
   white-space: nowrap;
@@ -314,9 +316,41 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Notebook (pantalla de poca altura): encabezado más bajo para que    */
-/* las pantallas principales entren sin scrollear.                     */
+/* Escritorio: logo y menú más chicos (encabezado de 106 px) y, en     */
+/* notebooks, todavía más bajo para que las pantallas entren.         */
 /* ------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .logo {
+    width: 215px;
+    height: 36px;
+  }
+  .nav,
+  .item,
+  .sSlot,
+  .wSlot,
+  .wItem {
+    height: 38px;
+  }
+  .iconProfile {
+    width: 38px;
+    height: 38px;
+  }
+  .iconCalendar {
+    width: 30px;
+    height: 38px;
+  }
+  .iconNotification,
+  .iconQuestion {
+    width: 31px;
+    height: 31px;
+  }
+  .dropdown {
+    top: calc(100% + 16px);
+  }
+  .profileSlot {
+    margin-left: 20px;
+  }
+}
 @media (min-width: 1024px) and (max-height: 820px) {
   .header {
     gap: 4px;
@@ -326,28 +360,6 @@
   .logo {
     width: 197px;
     height: 33px;
-  }
-  .nav,
-  .item,
-  .wSlot,
-  .wItem {
-    height: 42px;
-  }
-  .iconProfile {
-    width: 42px;
-    height: 42px;
-  }
-  .iconCalendar {
-    width: 32px;
-    height: 42px;
-  }
-  .iconNotification,
-  .iconQuestion {
-    width: 34px;
-    height: 34px;
-  }
-  .dropdown {
-    top: calc(100% + 16px);
   }
 }
 @media (max-width: 374px) {
@@ -396,6 +408,7 @@
 @media (min-width: 1024px) {
   .sIcons {
     width: 331px;
+    padding-left: 28px;
   }
 }
 /* Desplegable de TURNOS del alumno: borde #b3b3b3 2 px ("Selector Turnos") */

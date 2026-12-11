@@ -41,19 +41,19 @@
 .dateRow {
   display: flex;
   justify-content: space-between;
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
 }
 .note {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
 }
 .dato {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 500;
   color: var(--c-title);
@@ -70,14 +70,14 @@
   gap: 8px;
 }
 .statusLabel {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
 }
 .statusNote {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-muted);
 }
 .buttons {
@@ -96,7 +96,7 @@
 
 /* Modal cancelar */
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -109,8 +109,8 @@
   text-align: left;
 }
 .codeLabel {
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--fs-13);
+  line-height: calc(var(--fs-13) * 16 / 13);
   font-weight: 700;
   color: var(--c-black);
 }
@@ -120,7 +120,7 @@
   border: 0;
   border-radius: var(--r-chip);
   box-shadow: inset 0 0 0 1.5px var(--c-black);
-  font-size: 14px;
+  font-size: var(--fs-14);
   letter-spacing: 1px;
   color: var(--c-title);
   outline: none;
@@ -132,13 +132,13 @@
   box-shadow: inset 0 0 0 1.5px var(--c-red);
 }
 .codeHelp {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-muted);
 }
 .codeError {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   font-weight: 600;
   color: var(--c-red);
 }
@@ -151,5 +151,12 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+  }
+}
+
+/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
+@media (min-width: 1024px) {
+  .pagination {
+    margin-top: 0;
   }
 }

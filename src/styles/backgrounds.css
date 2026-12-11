@@ -7,7 +7,7 @@
 
 .bg-auth,
 .bg-app {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-scale));
   background-color: var(--bg-page);
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -42,4 +42,13 @@
       url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 1024' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-62.7 7.65 -10.758 -88.172 1384.5 856)'><stop stop-color='rgba(237,74,34,0.76)' offset='0.36063'/><stop stop-color='rgba(238,96,61,0.665)' offset='0.43094'/><stop stop-color='rgba(240,117,87,0.57)' offset='0.50126'/><stop stop-color='rgba(242,161,141,0.38)' offset='0.64188'/><stop stop-color='rgba(248,248,248,0)' offset='0.92314'/></radialGradient></defs></svg>"),
       url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 1024' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(54.7 23.7 -33.328 76.922 -70 392.5)'><stop stop-color='rgba(237,74,34,0.7)' offset='0.36063'/><stop stop-color='rgba(238,96,61,0.7375)' offset='0.43094'/><stop stop-color='rgba(240,117,87,0.775)' offset='0.50126'/><stop stop-color='rgba(242,161,141,0.85)' offset='0.64188'/><stop stop-color='rgba(245,204,194,0.925)' offset='0.78251'/><stop stop-color='rgba(248,248,248,1)' offset='0.92314'/></radialGradient></defs></svg>");
   }
+}
+
+/*
+ * Worker: en el Figma todos sus frames (celular y escritorio) tienen un relleno gris #ededed
+ * por encima de los degradados, así que el fondo que se ve es gris liso.
+ */
+.bg-worker {
+  min-height: calc(100vh / var(--ui-scale));
+  background: var(--bg-worker);
 }

@@ -18,7 +18,7 @@
   box-shadow: var(--sh-card);
 }
 .heading {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-black);
@@ -35,8 +35,8 @@
   border-radius: 10px;
 }
 .currentLegajo {
-  font-size: 28px;
-  line-height: 34px;
+  font-size: var(--fs-28);
+  line-height: calc(var(--fs-28) * 34 / 28);
   font-weight: 700;
   color: var(--c-black);
 }
@@ -47,13 +47,13 @@
   color: var(--c-title);
 }
 .currentDate {
-  font-size: 28px;
-  line-height: 34px;
+  font-size: var(--fs-28);
+  line-height: calc(var(--fs-28) * 34 / 28);
   font-weight: 700;
 }
 .currentHour {
-  font-size: 56px;
-  line-height: 68px;
+  font-size: var(--fs-56);
+  line-height: calc(var(--fs-56) * 68 / 56);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -79,8 +79,8 @@
   padding: 4px 10px;
 }
 .head {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   font-weight: 800;
   color: var(--c-muted);
 }
@@ -88,8 +88,8 @@
   min-height: 34px;
   background: rgba(255, 255, 255, 0.5);
   border-radius: 10px;
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-title);
   font-variant-numeric: tabular-nums;
 }
@@ -102,7 +102,7 @@
 }
 .empty {
   padding: 8px 10px;
-  font-size: 14px;
+  font-size: var(--fs-14);
   font-weight: 600;
   color: var(--c-muted);
 }
@@ -127,11 +127,14 @@
 
 /* Escritorio: card de 1140 centrada, tabla con tipografía de 24 px y filas de 53 */
 @media (min-width: 1024px) {
-  .main {
-    padding: 30px 150px;
+  .main > * {
+    width: 100%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
   }
   .head {
-    font-size: 24px;
+    font-size: var(--fs-24);
     line-height: 29px;
   }
   .table {
@@ -140,7 +143,7 @@
   .row {
     min-height: 53px;
     padding: 12px 10px;
-    font-size: 24px;
+    font-size: var(--fs-24);
     line-height: 29px;
   }
 }

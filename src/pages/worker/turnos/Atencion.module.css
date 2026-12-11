@@ -51,7 +51,7 @@
   gap: 8px;
 }
 .headTitle {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-black);
@@ -65,11 +65,11 @@
 }
 .date,
 .hour {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
 }
 .note {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
@@ -86,7 +86,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 500;
   color: var(--c-title);
@@ -112,7 +112,7 @@
   background: var(--c-accent);
 }
 .pausedHint {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 600;
   color: var(--c-muted);
@@ -122,12 +122,12 @@
   text-align: right;
 }
 .timerLabel {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   font-weight: 800;
 }
 .timerValue {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -135,7 +135,7 @@
 .error {
   color: var(--c-red);
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .buttons {
   display: flex;
@@ -150,7 +150,7 @@
   padding: 18px 10px;
   border: 0;
   border-radius: var(--r-pill);
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   transition: filter 0.15s ease, transform 0.05s ease;
@@ -183,7 +183,7 @@
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.12);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 800;
 }
@@ -200,13 +200,13 @@
   padding: 15px;
 }
 .pendingTitle {
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 24px;
   font-weight: 700;
   color: var(--c-title);
 }
 .remaining {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -225,15 +225,15 @@
 }
 .thead {
   padding: 4px 10px;
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   font-weight: 800;
   color: var(--c-muted);
 }
 .tr {
   padding: 8px 10px;
   border-radius: var(--r-chip);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 20px;
   color: var(--c-title);
 }
@@ -250,16 +250,16 @@
 .none {
   padding: 16px 10px;
   color: var(--c-muted);
-  font-size: 14px;
+  font-size: var(--fs-14);
 }
 .foot {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-muted);
   text-align: center;
 }
 .question {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   color: var(--c-black);
@@ -277,13 +277,13 @@
   text-align: center;
 }
 .emptyTitle {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 29px;
   font-weight: 700;
   color: var(--c-title);
 }
 .emptyText {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 500;
   color: var(--c-muted);
@@ -314,40 +314,40 @@
     padding: 22px 25px;
   }
   .date {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: var(--fs-24);
+    line-height: 29px;
   }
   .hour {
-    font-size: 48px;
-    line-height: 58px;
+    font-size: var(--fs-32);
+    line-height: 39px;
     font-weight: 800;
   }
   .note {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: var(--fs-24);
+    line-height: 29px;
   }
   .data {
     gap: 12px;
-    font-size: 20px;
+    font-size: var(--fs-20);
     line-height: 24px;
   }
   .timer {
     padding: 16px 22px;
   }
   .timerLabel {
-    font-size: 14px;
+    font-size: var(--fs-14);
     line-height: 17px;
   }
   .timerValue {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: var(--fs-24);
+    line-height: 29px;
   }
   .buttons {
     gap: 16px;
   }
   .big {
     padding: 24px 10px;
-    font-size: 24px;
+    font-size: var(--fs-24);
     line-height: 29px;
   }
   .attend {
@@ -357,11 +357,11 @@
     background: var(--c-red);
   }
   .pendingTitle {
-    font-size: 26px;
-    line-height: 31px;
+    font-size: var(--fs-24);
+    line-height: 29px;
   }
   .remaining {
-    font-size: 20px;
+    font-size: var(--fs-20);
     line-height: 24px;
   }
   .empty {
@@ -369,11 +369,11 @@
     gap: 26px;
   }
   .emptyTitle {
-    font-size: 44px;
-    line-height: 53px;
+    font-size: var(--fs-32);
+    line-height: 39px;
   }
   .emptyText {
-    font-size: 24px;
+    font-size: var(--fs-24);
     line-height: 29px;
   }
 }
@@ -396,41 +396,41 @@
     padding: 16px 22px;
   }
   .date {
-    font-size: 24px;
+    font-size: var(--fs-24);
     line-height: 29px;
   }
   .hour {
-    font-size: 42px;
-    line-height: 48px;
+    font-size: var(--fs-32);
+    line-height: 37px;
   }
   .note {
-    font-size: 24px;
+    font-size: var(--fs-24);
     line-height: 29px;
   }
   .data {
     gap: 6px;
-    font-size: 18px;
+    font-size: var(--fs-18);
     line-height: 22px;
   }
   .timer {
     padding: 10px 20px;
   }
   .timerValue {
-    font-size: 24px;
+    font-size: var(--fs-24);
     line-height: 29px;
   }
   .big {
     padding: 14px 10px;
-    font-size: 22px;
-    line-height: 27px;
+    font-size: var(--fs-20);
+    line-height: 25px;
   }
   .pendingTitle {
-    font-size: 22px;
-    line-height: 27px;
+    font-size: var(--fs-20);
+    line-height: 25px;
   }
   .remaining {
-    font-size: 17px;
-    line-height: 21px;
+    font-size: var(--fs-16);
+    line-height: 20px;
   }
   .tr {
     padding: 6px 10px;

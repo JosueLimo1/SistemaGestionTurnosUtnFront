@@ -22,13 +22,13 @@
   background: var(--c-red);
 }
 .message {
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 19px;
   font-weight: 700;
   text-transform: uppercase;
 }
 .detail {
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 17px;
   font-weight: 500;
   text-align: right;

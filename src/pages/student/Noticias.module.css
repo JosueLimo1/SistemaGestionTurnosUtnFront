@@ -15,10 +15,10 @@
   justify-content: center;
   padding: 15px 20px;
   background: var(--bg-card);
-  box-shadow: 0 0 9.9px 0 rgba(82, 82, 82, 0.65);
+  box-shadow: var(--sh-filter);
 }
 .filterTitle {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 34.847px;
   font-weight: 700;
   color: var(--c-title);
@@ -50,21 +50,21 @@
 .date {
   display: flex;
   justify-content: space-between;
-  font-size: 16px;
+  font-size: var(--fs-16);
   line-height: 34.847px;
   font-weight: 700;
   color: var(--c-title);
 }
 .title {
-  font-size: 24px;
+  font-size: var(--fs-24);
   line-height: 26.619px;
   font-weight: 800;
   color: var(--c-black);
   text-align: center;
 }
 .excerpt {
-  font-size: 12px;
-  line-height: 15px;
+  font-size: var(--fs-12);
+  line-height: calc(var(--fs-12) * 15 / 12);
   color: var(--c-black);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -79,14 +79,14 @@
   border-radius: var(--r-pill);
   background: var(--c-black);
   color: var(--c-white);
-  font-size: 14px;
+  font-size: var(--fs-14);
   line-height: 32.267px;
   font-weight: 700;
   text-decoration: none;
-  filter: drop-shadow(0 5.867px 2.933px rgba(0, 0, 0, 0.25));
+  filter: var(--sh-drop-news-btn);
 }
 .more:hover {
-  filter: drop-shadow(0 5.867px 2.933px rgba(0, 0, 0, 0.25)) brightness(1.35);
+  filter: var(--sh-drop-news-btn) brightness(1.35);
 }
 .pagination {
   margin-top: auto;
@@ -101,5 +101,12 @@
   }
   .more {
     margin-top: auto;
+  }
+}
+
+/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
+@media (min-width: 1024px) {
+  .pagination {
+    margin-top: 0;
   }
 }
