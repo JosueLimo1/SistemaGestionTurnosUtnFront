@@ -21,6 +21,8 @@ import type {
   TurnRequest,
   TurnView,
   Worker,
+  WorkerFilter,
+  WorkerRequest,
 } from './types';
 
 /*
@@ -84,7 +86,16 @@ export interface Api {
   };
 
   workers: {
+    /** Todos, incluidos los dados de baja (para mostrar quién atendió un turno, etc.). */
     all(): Promise<Worker[]>;
+    /** Listado de "Gestión de workers" (solo activos). */
+    list(filter: WorkerFilter): Promise<Paginated<Worker>>;
+    create(req: WorkerRequest): Promise<Worker>;
+    /** Dar o quitar el rol de administrador. Siempre tiene que quedar al menos uno. */
+    setAdmin(id: Id, isAdmin: boolean): Promise<Worker>;
+    /** Baja del worker. No se puede eliminar la propia cuenta ni al último administrador. */
+    remove(id: Id, actingWorkerId: Id): Promise<void>;
+    changePassword(id: Id, current: string, next: string): Promise<void>;
   };
 
   stats: {

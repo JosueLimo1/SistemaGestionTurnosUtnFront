@@ -6,6 +6,7 @@ import Register from './pages/auth/Register';
 import StudentHome from './pages/student/Home';
 import SacarTurno from './pages/student/SacarTurno';
 import MisTurnos from './pages/student/MisTurnos';
+import PantallaTurnos from './pages/student/PantallaTurnos';
 import StudentNoticias from './pages/student/Noticias';
 import StudentNoticiaDetalle from './pages/student/NoticiaDetalle';
 import Atencion from './pages/worker/turnos/Atencion';
@@ -20,6 +21,9 @@ import Intervalos from './pages/worker/intervalos/Intervalos';
 import IntervaloForm from './pages/worker/intervalos/IntervaloForm';
 import IntervaloDetalle from './pages/worker/intervalos/IntervaloDetalle';
 import Estadisticas from './pages/worker/estadisticas/Estadisticas';
+import Workers from './pages/worker/workers/Workers';
+import WorkerNuevo from './pages/worker/workers/WorkerNuevo';
+import { RequireAdmin } from './pages/worker/workers/RequireAdmin';
 
 function RootRedirect() {
   const { user } = useSession();
@@ -45,6 +49,7 @@ export default function App() {
         <Route index element={<StudentHome />} />
         <Route path="sacar-turno" element={<SacarTurno />} />
         <Route path="mis-turnos" element={<MisTurnos />} />
+        <Route path="pantalla-turnos" element={<PantallaTurnos />} />
         <Route path="noticias" element={<StudentNoticias />} />
         <Route path="noticias/:id" element={<StudentNoticiaDetalle />} />
       </Route>
@@ -74,6 +79,8 @@ export default function App() {
         <Route path="intervalos/nuevo" element={<IntervaloForm mode="new" />} />
         <Route path="intervalos/:id" element={<IntervaloDetalle />} />
         <Route path="intervalos/:id/editar" element={<IntervaloForm mode="edit" />} />
+        <Route path="workers" element={<RequireAdmin><Workers /></RequireAdmin>} />
+        <Route path="workers/nuevo" element={<RequireAdmin><WorkerNuevo /></RequireAdmin>} />
       </Route>
 
       <Route path="*" element={<RootRedirect />} />

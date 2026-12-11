@@ -53,12 +53,12 @@ export default function Register() {
             {error}
           </p>
         )}
-        <Button variant="orange" block onClick={() => navigate('/login')}>
-          INGRESAR
-        </Button>
         <Button type="submit" variant="authBlack" block disabled={loading}>
           {loading ? 'REGISTRANDO…' : 'REGISTRARSE'}
         </Button>
+        <button type="button" className={styles.link} onClick={() => navigate('/login')}>
+          Ya tienes cuenta? Inicia Sesión
+        </button>
       </form>
 
       <Modal open={!!done} title="Cuenta creada" tone="orange" width={520}>

@@ -241,7 +241,7 @@ export const mockApi: Api = {
   auth: {
     async login({ legajo, password }) {
       const d = db();
-      const worker = d.workers.find((w) => w.legajo === legajo);
+      const worker = d.workers.find((w) => w.legajo === legajo && w.isActive);
       if (worker && d.passwords[`WORKER:${legajo}`] === password) return delay({ role: 'WORKER', worker });
       const student = d.students.find((s) => s.legajo === legajo);
       if (student && d.passwords[`STUDENT:${legajo}`] === password) return delay({ role: 'STUDENT', student });
@@ -254,7 +254,7 @@ export const mockApi: Api = {
         const s = d.students.find((x) => x.id === user.student.id);
         if (s) return delay({ role: 'STUDENT', student: s }, 0);
       } else {
-        const w = d.workers.find((x) => x.id === user.worker.id);
+        const w = d.workers.find((x) => x.id === user.worker.id && x.isActive);
         if (w) return delay({ role: 'WORKER', worker: w }, 0);
       }
       throw new ApiError('Tu sesión expiró. Volvé a iniciar sesión.', 401, 'SESSION_EXPIRED');
@@ -611,6 +611,83 @@ export const mockApi: Api = {
   workers: {
     async all() {
       return delay(db().workers.slice(), 60);
+    },
+    async list(f) {
+      const q = (f.search ?? '').trim().toLowerCase();
+      const words = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[\s,]+/).filter(Boolean);
+      const items = db()
+        .workers.filter((w) => w.isActive)
+        .filter((w) => !f.role || (f.role === 'ADMIN') === w.isAdmin)
+        .filter((w) => {
+          if (!words.length) return true;
+          const hay = `${w.name} ${w.legajo} ${w.email}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          return words.every((x) => hay.includes(x));
+        })
+        .sort((a, b) => a.number - b.number);
+      return delay(paginate(items, f.pageNumber, f.pageSize));
+    },
+    async create(req) {
+      const d = db();
+      const email = req.email.trim().toLowerCase();
+      const fieldErrors: Record<string, string> = {};
+      if (!req.firstName.trim()) fieldErrors.firstName = 'El nombre es obligatorio.';
+      if (!req.lastName.trim()) fieldErrors.lastName = 'El apellido es obligatorio.';
+      if (!Number.isInteger(req.legajo) || req.legajo <= 0) fieldErrors.legajo = 'El legajo es obligatorio.';
+      else if (d.workers.some((w) => w.isActive && w.legajo === req.legajo)) fieldErrors.legajo = 'Ya existe un worker con este legajo.';
+      if (!email) fieldErrors.email = 'El email institucional es obligatorio.';
+      else if (!/^[^@\s]+@([a-z0-9-]+\.)*utn\.edu\.ar$/.test(email)) fieldErrors.email = 'Ingresá un email institucional (@frt.utn.edu.ar).';
+      else if (d.workers.some((w) => w.isActive && w.email === email))
+        fieldErrors.email = 'Ya existe un usuario registrado con este email.';
+      if (req.password.length < 8 || !/[a-z]/i.test(req.password) || !/\d/.test(req.password))
+        fieldErrors.password = 'Mínimo 8 caracteres, con letras y números.';
+      if (Object.keys(fieldErrors).length) throw new ApiError('No se pudo registrar el worker', 400, 'VALIDATION', fieldErrors);
+      const worker = {
+        id: newId(),
+        name: `${req.lastName.trim()}, ${req.firstName.trim()}`.toUpperCase(),
+        phoneNumber: '',
+        email,
+        legajo: req.legajo,
+        isAdmin: req.isAdmin,
+        number: Math.max(0, ...d.workers.map((w) => w.number)) + 1,
+        createdAt: new Date().toISOString(),
+        isActive: true,
+      };
+      d.workers.push(worker);
+      d.passwords[`WORKER:${worker.legajo}`] = req.password;
+      persist();
+      return delay(worker);
+    },
+    async setAdmin(id, isAdmin) {
+      const d = db();
+      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el worker');
+      if (!isAdmin && w.isAdmin && d.workers.filter((x) => x.isActive && x.isAdmin).length <= 1) {
+        throw new ApiError('Este worker es el único Administrador del sistema.', 409, 'LAST_ADMIN');
+      }
+      w.isAdmin = isAdmin;
+      persist();
+      return delay({ ...w });
+    },
+    async remove(id, actingWorkerId) {
+      const d = db();
+      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el worker');
+      if (w.id === actingWorkerId) throw new ApiError('No podés eliminar tu propia cuenta.', 409, 'SELF_DELETE');
+      if (w.isAdmin && d.workers.filter((x) => x.isActive && x.isAdmin).length <= 1) {
+        throw new ApiError('No se puede eliminar al único Administrador del sistema.', 409, 'LAST_ADMIN');
+      }
+      w.isActive = false;
+      delete d.passwords[`WORKER:${w.legajo}`];
+      persist();
+      return delay(undefined);
+    },
+    async changePassword(id, current, next) {
+      const d = db();
+      const w = d.workers.find((x) => x.id === id && x.isActive) ?? notFound('el worker');
+      const key = `WORKER:${w.legajo}`;
+      if (d.passwords[key] !== current) throw new ApiError('La contraseña actual no es correcta.', 400, 'WRONG_PASSWORD');
+      if (next.length < 8 || !/[a-z]/i.test(next) || !/\d/.test(next)) throw new ApiError('La nueva contraseña debe tener mínimo 8 caracteres, con letras y números.', 400);
+      d.passwords[key] = next;
+      persist();
+      return delay(undefined);
     },
   },
 

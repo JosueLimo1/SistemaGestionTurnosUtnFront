@@ -7,7 +7,7 @@ interface Props {
   onClose?: () => void;
   /** Título del modal (en Figma: 24 px Bold, en rojo o naranja según la acción). */
   title?: ReactNode;
-  tone?: 'red' | 'orange' | 'dark';
+  tone?: 'red' | 'orange' | 'dark' | 'green';
   children: ReactNode;
   width?: number;
   labelledBy?: string;
@@ -62,6 +62,11 @@ export function ModalSummary({ rows }: { rows: [string, ReactNode][] }) {
       ))}
     </div>
   );
+}
+
+/** Caja gris del modal con contenido libre (p. ej. solo el nombre de la nota). */
+export function ModalBox({ children }: { children: ReactNode }) {
+  return <div className={`${styles.summary} ${styles.summaryPlain}`}>{children}</div>;
 }
 
 export function ModalActions({ children }: { children: ReactNode }) {

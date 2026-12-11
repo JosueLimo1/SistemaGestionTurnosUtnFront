@@ -40,6 +40,17 @@
 .dark {
   color: var(--c-title);
 }
+/* Éxito ("TURNO CONFIRMADO"): verde #44B60B del Figma */
+.green {
+  color: #44b60b;
+}
+.summaryPlain {
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 500;
+  color: var(--c-black);
+  text-align: center;
+}
 .summary {
   width: 100%;
   display: flex;

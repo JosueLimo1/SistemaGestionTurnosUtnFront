@@ -60,7 +60,19 @@
 }
 
 /* ---------- alumno ---------- */
+/* Tres columnas iguales (HOME / TURNOS / NOTICIAS, 356 px en el frame de 1440) */
+.sSlot {
+  position: relative;
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+  height: 50px;
+}
 .item {
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
   display: flex;
   flex: 1 0 0;
   min-width: 0;
@@ -120,17 +132,12 @@
   .desktopOnly {
     display: flex;
   }
-  .studentNav .item {
-    flex: 0 0 auto;
-  }
   .studentNav .item .itemText {
-    font-weight: 400;
-  }
-  /* En escritorio el pill activo es ancho (texto de 279 px) */
-  .studentNav .item.active .itemText {
     font-weight: 600;
-    width: 279px;
-    text-align: center;
+  }
+  .studentNav .item.active .itemText {
+    font-weight: 700;
+    line-height: 18px;
   }
 }
 
@@ -236,6 +243,7 @@
 }
 
 /* El fondo del pill activo tiene que ganarle al "background: transparent" de .wItem */
+.item.active,
 .wItem.active {
   background: url('../../assets/pill-naranja.png') center / cover no-repeat, var(--c-accent-alt);
   border-radius: var(--r-nav);
@@ -350,4 +358,51 @@
   .studentNav .item.active {
     padding: 0 4px;
   }
+}
+
+/* ---------- menú de perfil del worker ("Menu Perfil": 230 px, borde #b3b3b3) ---------- */
+.profileSlot {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+}
+.profileActive {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--c-accent-alt);
+}
+.profileMenu {
+  left: auto;
+  right: 0;
+  transform: none;
+  width: 230px;
+  border: 2px solid rgba(179, 179, 179, 0.73);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.passwordFields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+/* Íconos del alumno (calendario, notificaciones, ayuda, perfil): bloque de 331 px en escritorio */
+.sIcons {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (min-width: 1024px) {
+  .sIcons {
+    width: 331px;
+  }
+}
+/* Desplegable de TURNOS del alumno: borde #b3b3b3 2 px ("Selector Turnos") */
+.dropdownBordered {
+  width: 190px;
+  gap: 5px;
+  padding: 2px 0;
+  border: 2px solid rgba(179, 179, 179, 0.73);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }

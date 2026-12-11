@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { api, type Note, type TurnStatus, type TurnView } from '../../api';
+import { api, type IntervalView, type Note, type TurnStatus, type TurnView } from '../../api';
 import { useStudent } from '../../auth/SessionContext';
 import { Button } from '../../components/ui/Button';
 import { type DateRange } from '../../components/ui/Calendar';
@@ -18,8 +18,9 @@ interface Filters {
   range: DateRange;
   status: '' | TurnStatus;
   noteId: string;
+  intervalId: string;
 }
-const EMPTY: Filters = { range: { start: null, end: null }, status: '', noteId: '' };
+const EMPTY: Filters = { range: { start: null, end: null }, status: '', noteId: '', intervalId: '' };
 
 const STATUS_OPTIONS = (Object.keys(TURN_STATUS_LABEL) as TurnStatus[]).map((s) => ({ value: s, label: TURN_STATUS_LABEL[s] }));
 
@@ -39,18 +40,25 @@ export default function MisTurnos() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(6);
   const [notes, setNotes] = useState<Note[]>([]);
+  const [intervals, setIntervals] = useState<IntervalView[]>([]);
   const [cancelling, setCancelling] = useState<TurnView | null>(null);
   const highlightRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     api.notes.all().then(setNotes);
-  }, []);
+    // Solo los intervalos en los que el alumno tiene (o tuvo) turnos.
+    Promise.all([api.intervals.list({ pageSize: 500 }), api.turns.list({ studentId: student.id, pageSize: 500 })]).then(([ints, turns]) => {
+      const used = new Set(turns.items.map((t) => t.intervalId));
+      setIntervals(ints.items.filter((i) => used.has(i.id)).sort((a, b) => b.dateStart.localeCompare(a.dateStart)));
+    });
+  }, [student.id]);
 
   const query = useMemo(
     () => ({
       studentId: student.id,
       status: applied.status || undefined,
       noteId: applied.noteId || undefined,
+      intervalId: applied.intervalId || undefined,
       dateStart: applied.range.start?.toISOString(),
       dateEnd: applied.range.end?.toISOString(),
       pageNumber: page,
@@ -107,6 +115,16 @@ export default function MisTurnos() {
     />
   );
 
+  const intervalField = (
+    <Select
+      label="Intervalo"
+      placeholder="Todos"
+      value={draft.intervalId}
+      onChange={(e) => setDraft({ ...draft, intervalId: e.target.value })}
+      options={intervals.map((i) => ({ value: i.id, label: i.name }))}
+    />
+  );
+
   return (
     <main className={styles.main}>
       <FilterPanel
@@ -120,6 +138,7 @@ export default function MisTurnos() {
             {dateField}
             {statusField}
             {noteField}
+            {intervalField}
           </FilterRow>
         ) : (
           <>
@@ -127,6 +146,7 @@ export default function MisTurnos() {
             <FilterRow>
               {statusField}
               {noteField}
+              {intervalField}
             </FilterRow>
           </>
         )}

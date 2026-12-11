@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import logo from '../../assets/logo-utn-tuc.png';
 import iconCalendar from '../../assets/icon-calendar.png';
@@ -6,6 +6,8 @@ import iconNotification from '../../assets/icon-notification.png';
 import iconQuestion from '../../assets/icon-question.png';
 import iconProfile from '../../assets/icon-profile.png';
 import iconChevron from '../../assets/icon-chevron-down.png';
+import { useSession, useWorker } from '../../auth/SessionContext';
+import { ChangePasswordModal } from './ChangePasswordModal';
 import { SideMenu } from './SideMenu';
 import styles from './Header.module.css';
 
@@ -28,17 +30,41 @@ export function AuthHeader() {
 /* Alumno                                                              */
 /* ------------------------------------------------------------------ */
 
-const STUDENT_LINKS = [
-  { to: '/alumno', label: 'HOME', end: true },
-  { to: '/alumno/sacar-turno', label: 'SACAR TURNO' },
-  { to: '/alumno/mis-turnos', label: 'MIS TURNOS' },
-  { to: '/alumno/noticias', label: 'NOTICIAS' },
+/** TURNOS agrupa las tres pantallas del alumno en un desplegable (Figma "Selector Turnos"). */
+const STUDENT_TURNS_OPTIONS = [
+  { label: 'SACAR TURNO', to: '/alumno/sacar-turno' },
+  { label: 'MIS TURNOS', to: '/alumno/mis-turnos' },
+  { label: 'PANTALLA DE TURNOS', to: '/alumno/pantalla-turnos' },
 ];
+
+/** Cierra un desplegable al hacer clic afuera o con Escape. */
+function useDismiss(open: boolean, ref: RefObject<HTMLElement | null>, close: () => void) {
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) close();
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, ref, close]);
+}
 
 export function StudentHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [turnsOpen, setTurnsOpen] = useState(false);
   const [panel, setPanel] = useState<'notifications' | 'faq' | 'profile' | null>(null);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const turnsRef = useRef<HTMLDivElement>(null);
+  const closeTurns = useCallback(() => setTurnsOpen(false), []);
+  useDismiss(turnsOpen, turnsRef, closeTurns);
+  useEffect(() => setTurnsOpen(false), [pathname]);
+  const turnsActive = STUDENT_TURNS_OPTIONS.some((o) => pathname.startsWith(o.to));
 
   return (
     <header className={styles.header}>
@@ -46,23 +72,57 @@ export function StudentHeader() {
         <Logo />
       </div>
       <nav className={`${styles.nav} ${styles.studentNav}`} aria-label="Navegación del alumno">
-        {STUDENT_LINKS.map((l) => (
-          <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}>
-            <span className={styles.itemText}>{l.label}</span>
+        <div className={styles.sSlot}>
+          <NavLink to="/alumno" end className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}>
+            <span className={styles.itemText}>HOME</span>
           </NavLink>
-        ))}
-        <button type="button" className={`${styles.iconBtn} ${styles.desktopOnly}`} onClick={() => navigate('/alumno/mis-turnos?calendario=1')} aria-label="Calendario de turnos">
-          <img src={iconCalendar} alt="" className={styles.iconCalendar} />
-        </button>
-        <button type="button" className={`${styles.iconBtn} ${styles.desktopOnly}`} onClick={() => setPanel('notifications')} aria-label="Notificaciones">
-          <img src={iconNotification} alt="" className={styles.iconNotification} />
-        </button>
-        <button type="button" className={`${styles.iconBtn} ${styles.desktopOnly}`} onClick={() => setPanel('faq')} aria-label="Preguntas frecuentes">
-          <img src={iconQuestion} alt="" className={styles.iconQuestion} />
-        </button>
-        <button type="button" className={styles.iconBtn} onClick={() => setMenuOpen(true)} aria-label="Menú de perfil">
-          <img src={iconProfile} alt="" className={styles.iconProfile} />
-        </button>
+        </div>
+        <div className={styles.sSlot} ref={turnsRef}>
+          <button
+            type="button"
+            className={`${styles.item} ${turnsActive ? styles.active : ''}`}
+            aria-haspopup="menu"
+            aria-expanded={turnsOpen}
+            onClick={() => setTurnsOpen((o) => !o)}
+          >
+            <span className={styles.itemText}>TURNOS</span>
+            <img src={iconChevron} alt="" className={`${styles.chevron} ${turnsActive || turnsOpen ? styles.chevronUp : ''}`} />
+          </button>
+          {turnsOpen && (
+            <div className={`${styles.dropdown} ${styles.dropdownBordered}`} role="menu">
+              {STUDENT_TURNS_OPTIONS.map((o) => (
+                <button
+                  key={o.to}
+                  type="button"
+                  role="menuitem"
+                  className={`${styles.segment} ${pathname.startsWith(o.to) ? styles.segmentActive : ''}`}
+                  onClick={() => navigate(o.to)}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className={styles.sSlot}>
+          <NavLink to="/alumno/noticias" className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}>
+            <span className={styles.itemText}>NOTICIAS</span>
+          </NavLink>
+        </div>
+        <div className={styles.sIcons}>
+          <button type="button" className={`${styles.iconBtn} ${styles.desktopOnly}`} onClick={() => navigate('/alumno/mis-turnos?calendario=1')} aria-label="Calendario de turnos">
+            <img src={iconCalendar} alt="" className={styles.iconCalendar} />
+          </button>
+          <button type="button" className={`${styles.iconBtn} ${styles.desktopOnly}`} onClick={() => setPanel('notifications')} aria-label="Notificaciones">
+            <img src={iconNotification} alt="" className={styles.iconNotification} />
+          </button>
+          <button type="button" className={`${styles.iconBtn} ${styles.desktopOnly}`} onClick={() => setPanel('faq')} aria-label="Preguntas frecuentes">
+            <img src={iconQuestion} alt="" className={styles.iconQuestion} />
+          </button>
+          <button type="button" className={styles.iconBtn} onClick={() => setMenuOpen(true)} aria-label="Menú de perfil">
+            <img src={iconProfile} alt="" className={styles.iconProfile} />
+          </button>
+        </div>
       </nav>
       <SideMenu role="STUDENT" open={menuOpen} onClose={() => setMenuOpen(false)} panel={panel} onPanel={setPanel} />
     </header>
@@ -102,7 +162,7 @@ const WORKER_SECTIONS: WorkerSection[] = [
     label: 'NOTAS',
     base: '/worker/notas',
     options: [
-      { label: 'NOTAS', to: '/worker/notas', end: true },
+      { label: 'LISTAR NOTAS', to: '/worker/notas', end: true },
       { label: 'AGREGAR NOTAS', to: '/worker/notas/nueva' },
     ],
   },
@@ -132,8 +192,17 @@ export function WorkerHeader() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const navRef = useRef<HTMLElement>(null);
+  const profileRef = useRef<HTMLDivElement>(null);
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const worker = useWorker();
+  const { logout } = useSession();
+  const closeProfile = useCallback(() => setMenuOpen(false), []);
+  useDismiss(menuOpen, profileRef, closeProfile);
 
-  useEffect(() => setOpenSection(null), [pathname]);
+  useEffect(() => {
+    setOpenSection(null);
+    setMenuOpen(false);
+  }, [pathname]);
   useEffect(() => {
     if (!openSection) return;
     const onDoc = (e: MouseEvent) => {
@@ -196,11 +265,52 @@ export function WorkerHeader() {
             </div>
           );
         })}
-        <button type="button" className={styles.iconBtn} onClick={() => setMenuOpen(true)} aria-label="Menú de perfil">
-          <img src={iconProfile} alt="" className={styles.iconProfile} />
-        </button>
+        <div className={styles.profileSlot} ref={profileRef}>
+          <button
+            type="button"
+            className={`${styles.iconBtn} ${menuOpen || pathname.startsWith('/worker/workers') ? styles.profileActive : ''}`}
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Menú de perfil"
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+          >
+            <img src={iconProfile} alt="" className={styles.iconProfile} />
+          </button>
+          {menuOpen && (
+            <div className={`${styles.dropdown} ${styles.profileMenu}`} role="menu">
+              <button type="button" role="menuitem" className={styles.segment} onClick={() => { setMenuOpen(false); setPanel('profile'); }}>
+                MI PERFIL
+              </button>
+              {worker.isAdmin && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`${styles.segment} ${pathname.startsWith('/worker/workers') ? styles.segmentActive : ''}`}
+                  onClick={() => navigate('/worker/workers')}
+                >
+                  GESTIÓN DE WORKERS
+                </button>
+              )}
+              <button type="button" role="menuitem" className={styles.segment} onClick={() => { setMenuOpen(false); setPasswordOpen(true); }}>
+                CAMBIAR CONTRASEÑA
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.segment}
+                onClick={() => {
+                  logout();
+                  navigate('/login', { replace: true });
+                }}
+              >
+                CERRAR SESIÓN
+              </button>
+            </div>
+          )}
+        </div>
       </nav>
-      <SideMenu role="WORKER" open={menuOpen} onClose={() => setMenuOpen(false)} panel={panel} onPanel={setPanel} />
+      <SideMenu role="WORKER" open={false} onClose={() => undefined} panel={panel} onPanel={setPanel} />
+      <ChangePasswordModal open={passwordOpen} onClose={() => setPasswordOpen(false)} />
     </header>
   );
 }

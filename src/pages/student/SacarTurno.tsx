@@ -4,7 +4,7 @@ import { api, errorMessage, type IntervalView, type Note, type TurnView } from '
 import { useStudent } from '../../auth/SessionContext';
 import { Button } from '../../components/ui/Button';
 import { Calendar } from '../../components/ui/Calendar';
-import { Checkbox, FileDrop, FormError, InfoBox, Select } from '../../components/ui/Form';
+import { Checkbox, FileDrop, FormError, Select } from '../../components/ui/Form';
 import { Modal, ModalActions, ModalNote, ModalSummary } from '../../components/ui/Modal';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
 import { formatDate, formatTime, toDateKey } from '../../utils/format';
@@ -22,6 +22,7 @@ export default function SacarTurno() {
   const [intervals, setIntervals] = useState<IntervalView[]>([]);
   const [pendingNoteIds, setPendingNoteIds] = useState<Set<string>>(new Set());
   const [noteId, setNoteId] = useState('');
+  const [intervalId, setIntervalId] = useState('');
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [availableDays, setAvailableDays] = useState<Set<string>>(new Set());
   const [day, setDay] = useState<Date | null>(null);
@@ -98,18 +99,24 @@ export default function SacarTurno() {
         .sort((a, b) => a.dateStart.localeCompare(b.dateStart)),
     [intervals, noteId],
   );
-  const shownInterval =
-    (day && noteIntervals.find((i) => new Date(i.dateStart) <= day && day <= new Date(i.dateEnd))) ?? noteIntervals[0] ?? null;
+  /** Convocatoria elegida: limita los días que se pueden reservar. */
+  const shownInterval = noteIntervals.find((i) => i.id === intervalId) ?? null;
+  const inInterval = (d: Date, i: IntervalView | null = shownInterval) => {
+    if (!i) return false;
+    const s = new Date(i.dateStart);
+    const e = new Date(i.dateEnd);
+    return toDateKey(d) >= toDateKey(s) && toDateKey(d) <= toDateKey(e);
+  };
 
   const hours = Array.from(new Set(slots.map((s) => s.slice(0, 2))));
   const minutes = slots.filter((s) => s.startsWith(hour + ':')).map((s) => s.slice(3));
   const duplicated = !!noteId && pendingNoteIds.has(noteId);
 
-  async function pickFirstAvailableDay(nid: string) {
+  async function pickFirstAvailableDay(nid: string, interval: IntervalView | null = shownInterval) {
     const now = new Date();
     for (let k = 0; k < 4; k++) {
       const m = new Date(now.getFullYear(), now.getMonth() + k, 1);
-      const days = await api.turns.availableDays(nid, m.getFullYear(), m.getMonth());
+      const days = (await api.turns.availableDays(nid, m.getFullYear(), m.getMonth())).filter((d) => inInterval(new Date(d), interval));
       if (days.length) {
         const first = new Date(days[0]);
         setMonth(m);
@@ -117,7 +124,7 @@ export default function SacarTurno() {
         return;
       }
     }
-    setError('No hay días disponibles para esta nota en los próximos meses.');
+    setError('No hay días disponibles para esta convocatoria en los próximos meses.');
   }
 
   function onNoteChange(id: string) {
@@ -126,12 +133,27 @@ export default function SacarTurno() {
     setDay(null);
     setHour('');
     setMinute('');
-    const first = intervals.filter((i) => i.noteIds.includes(id)).sort((a, b) => a.dateStart.localeCompare(b.dateStart))[0];
-    if (first) {
-      const start = new Date(Math.max(Date.now(), new Date(first.dateStart).getTime()));
+    const first = intervals.filter((i) => i.noteIds.includes(id)).sort((a, b) => a.dateStart.localeCompare(b.dateStart))[0] ?? null;
+    selectInterval(first);
+    if (autoDay && id) void pickFirstAvailableDay(id, first);
+  }
+
+  function selectInterval(i: IntervalView | null) {
+    setIntervalId(i?.id ?? '');
+    setDay(null);
+    setHour('');
+    setMinute('');
+    if (i) {
+      const start = new Date(Math.max(Date.now(), new Date(i.dateStart).getTime()));
       setMonth(new Date(start.getFullYear(), start.getMonth(), 1));
     }
-    if (autoDay && id) void pickFirstAvailableDay(id);
+  }
+
+  function onIntervalChange(id: string) {
+    const i = noteIntervals.find((x) => x.id === id) ?? null;
+    setError(null);
+    selectInterval(i);
+    if (autoDay && noteId && i) void pickFirstAvailableDay(noteId, i);
   }
 
   function onAutoDay(checked: boolean) {
@@ -151,6 +173,7 @@ export default function SacarTurno() {
   function requestTurn() {
     setError(null);
     if (!noteId) return setError('Elegí la nota que querés presentar.');
+    if (!shownInterval) return setError('Elegí la convocatoria.');
     if (duplicated) return setError('Ya tenés un turno pendiente para esta nota.');
     if (!day) return setError('Elegí el día del turno.');
     if (!hour || !minute) return setError('Elegí la hora y el minuto del turno.');
@@ -191,11 +214,15 @@ export default function SacarTurno() {
         help="Solo aparecen las notas que tienen un intervalo habilitado."
         error={duplicated ? 'Ya tenés un turno pendiente para esta nota (solo se permite uno por nota).' : null}
       />
-      {shownInterval && (
-        <InfoBox title="INTERVALO DISPONIBLE">
-          {shownInterval.name} · del {formatDate(shownInterval.dateStart)} al {formatDate(shownInterval.dateEnd)}
-        </InfoBox>
-      )}
+      <Select
+        label="Convocatorias disponibles *"
+        placeholder={noteId ? 'Elegí una convocatoria' : 'Primero elegí la nota'}
+        value={intervalId}
+        onChange={(e) => onIntervalChange(e.target.value)}
+        disabled={!noteId}
+        options={noteIntervals.map((i) => ({ value: i.id, label: `${i.name} · del ${formatDate(i.dateStart)} al ${formatDate(i.dateEnd)}` }))}
+        help="Solo aparecen las convocatorias disponibles para presentar la nota seleccionada."
+      />
     </>
   );
 
@@ -203,15 +230,15 @@ export default function SacarTurno() {
 
   const dayBlock = (
     <>
-      <Checkbox label="Que el sistema elija el día del turno" checked={autoDay} onChange={(e) => onAutoDay(e.target.checked)} disabled={!noteId} />
+      <Checkbox label="Que el sistema seleccione el día mas proximo disponible" checked={autoDay} onChange={(e) => onAutoDay(e.target.checked)} disabled={!shownInterval} />
       <div className={styles.calendarWrap}>
         <Calendar
           month={month}
           onMonthChange={setMonth}
           selected={day}
           onSelect={(d) => setDay(d)}
-          isDisabled={(d) => !availableDays.has(toDateKey(d))}
-          disabled={!noteId || autoDay}
+          isDisabled={(d) => !availableDays.has(toDateKey(d)) || !inInterval(d)}
+          disabled={!shownInterval || autoDay}
         />
       </div>
     </>
@@ -219,7 +246,7 @@ export default function SacarTurno() {
 
   const timeBlock = (
     <>
-      <Checkbox label="Que el sistema elija el horario del turno" checked={autoTime} onChange={(e) => onAutoTime(e.target.checked)} disabled={!day} />
+      <Checkbox label="Que el sistema seleccione el horario mas proximo disponible" checked={autoTime} onChange={(e) => onAutoTime(e.target.checked)} disabled={!day} />
       <div className={styles.timeRow}>
         <Select
           label="Hora"
@@ -306,7 +333,7 @@ export default function SacarTurno() {
         </ModalActions>
       </Modal>
 
-      <Modal open={!!created} title="TURNO CONFIRMADO" tone="orange">
+      <Modal open={!!created} title="TURNO CONFIRMADO" tone="green">
         <p className={styles.question}>Tu turno quedó registrado con estado PENDIENTE.</p>
         {created && (
           <div className={styles.codeBox}>

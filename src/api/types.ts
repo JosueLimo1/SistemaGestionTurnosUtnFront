@@ -31,6 +31,31 @@ export interface Worker {
   email: string;
   legajo: number;
   isAdmin: boolean;
+  /** Número visible (#W001). Presentación, no existe en el backend. */
+  number: number;
+  /** Fecha de alta del worker. */
+  createdAt: string;
+  /** Baja lógica: un worker eliminado no puede ingresar, pero sigue figurando en turnos y noticias. */
+  isActive: boolean;
+}
+
+/* ---------- Gestión de workers (solo administradores) ---------- */
+
+export interface WorkerFilter {
+  /** Nombre, apellido o legajo. */
+  search?: string;
+  role?: 'ADMIN' | 'WORKER';
+  pageNumber?: number;
+  pageSize?: number;
+}
+
+export interface WorkerRequest {
+  firstName: string;
+  lastName: string;
+  legajo: number;
+  email: string;
+  password: string;
+  isAdmin: boolean;
 }
 
 export interface Note {

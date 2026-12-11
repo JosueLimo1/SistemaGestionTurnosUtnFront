@@ -27,8 +27,11 @@ Abrí <http://localhost:5173>.
 | Alumno (GOMEZ, LUCIA) | `45213` | `utn2026` |
 | Worker administrador (RAMIREZ, PAULA) | `1000` | `utn2026` |
 | Worker (SOSA, MARTIN) | `1001` | `utn2026` |
+| Worker administrador (PEREZ, LAURA) | `1002` | `utn2026` |
 
-También se puede crear un alumno nuevo desde **Registrarse**.
+También se puede crear un alumno nuevo desde **Registrarse**. Los administradores entran a
+**Gestión de workers** desde el menú del ícono de perfil (registrar workers, dar o quitar el rol de
+administrador y eliminar workers).
 
 Los datos de demo se generan **relativos al día en que se abre la app** (turnos de hoy para "Atención de
 Turnos", historial para Estadísticas, etc.) y se guardan en `localStorage`. Para volver a generarlos,

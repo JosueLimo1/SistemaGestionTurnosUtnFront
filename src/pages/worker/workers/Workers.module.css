@@ -1,0 +1,210 @@
+/* Main: padding 32 10 40 (móvil) / 32 50 40 (escritorio), gap 20 */
+.main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 32px 10px 40px;
+}
+.error {
+  color: var(--c-red);
+  font-weight: 600;
+}
+
+/* ---------- W1 · Listado ---------- */
+/* Móvil: "Nombre, apellido o legajo" y "Rol" uno debajo del otro (le gana a .filterRow de ListKit) */
+div.stackFilters {
+  flex-direction: column;
+  align-items: stretch;
+}
+div.stackFilters > * {
+  flex: none;
+  width: 100%;
+}
+.topActions {
+  display: flex;
+  justify-content: flex-end;
+}
+.newBtn {
+  width: 100%;
+  padding: 12px;
+}
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.results[aria-busy='true'] {
+  opacity: 0.6;
+}
+.pagination {
+  margin-top: auto;
+}
+/* Card de worker: blanco 70 %, radio 32, padding 15 20, gap 8 (igual a las cards de turno) */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 20px;
+  background: var(--bg-card);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--c-title);
+}
+.code {
+  flex-shrink: 0;
+  color: var(--c-muted);
+}
+.dato {
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 500;
+  color: var(--c-title);
+  overflow-wrap: anywhere;
+}
+.dato strong {
+  font-weight: 700;
+  color: var(--c-black);
+  margin-right: 2px;
+}
+.roleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.roleLabel {
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--c-black);
+}
+.self {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--c-muted);
+}
+.buttons {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+.buttons > * {
+  flex: 1 0 0;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.buttons > :disabled {
+  opacity: 0.3;
+}
+.question {
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--c-black);
+}
+
+/* ---------- W2 · Registrar nuevo worker ---------- */
+.stack,
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+.columns {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 40px;
+}
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+  background: var(--bg-card);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+}
+.formLeft {
+  flex: 1 0 0;
+  min-width: 0;
+}
+.columns .formRight {
+  flex: 0 0 560px;
+  width: 560px;
+}
+.formTitle {
+  font-size: 24px;
+  line-height: 29px;
+  font-weight: 700;
+  color: var(--c-title);
+}
+.subtitle {
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--c-muted);
+}
+.pair {
+  display: flex;
+  gap: 12px;
+}
+.pair > * {
+  flex: 1 0 0;
+  min-width: 0;
+}
+.hint {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--c-muted);
+}
+/* Aviso de error (W2b): rosa con borde rojo */
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: #fde7ea;
+  border: 1px solid var(--c-red);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--c-title);
+}
+.banner strong {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--c-red);
+}
+.formButtons {
+  display: flex;
+  gap: 12px;
+}
+.formButtons > * {
+  flex: 1 0 0;
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding: 32px 50px 40px;
+  }
+  .newBtn {
+    width: 320px;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}

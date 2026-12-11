@@ -1,0 +1,146 @@
+/* Main: padding 32 10 40 (móvil) / 30 150 (escritorio) */
+.main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 32px 10px 40px;
+}
+/* Card "Ver Atención de turnos": blanco 70 %, radio 32, padding 20, gap 16 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-card);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+}
+.heading {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--c-black);
+}
+/* Turno actual: fila gris #efefef 73 %, radio 10, padding 8 30 */
+.current {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 84px;
+  padding: 8px 30px;
+  background: rgba(239, 239, 239, 0.73);
+  border-radius: 10px;
+}
+.currentLegajo {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  color: var(--c-black);
+}
+.currentWhen {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--c-title);
+}
+.currentDate {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+}
+.currentHour {
+  font-size: 56px;
+  line-height: 68px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.rule {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--c-black);
+}
+/* Tabla: tres columnas (legajo / fecha / hora), filas alternadas */
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.head,
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+}
+.head {
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 800;
+  color: var(--c-muted);
+}
+.row {
+  min-height: 34px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--c-title);
+  font-variant-numeric: tabular-nums;
+}
+.row:nth-of-type(odd) {
+  background: rgba(239, 239, 239, 0.73);
+}
+.legajo {
+  font-weight: 700;
+  color: var(--c-black);
+}
+.empty {
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+@media (max-width: 639px) {
+  .current {
+    padding: 8px 14px;
+  }
+  .currentLegajo,
+  .currentDate {
+    font-size: 18px;
+    line-height: 22px;
+  }
+  .currentWhen {
+    gap: 10px;
+  }
+  .currentHour {
+    font-size: 34px;
+    line-height: 41px;
+  }
+}
+
+/* Escritorio: card de 1140 centrada, tabla con tipografía de 24 px y filas de 53 */
+@media (min-width: 1024px) {
+  .main {
+    padding: 30px 150px;
+  }
+  .head {
+    font-size: 24px;
+    line-height: 29px;
+  }
+  .table {
+    gap: 15px;
+  }
+  .row {
+    min-height: 53px;
+    padding: 12px 10px;
+    font-size: 24px;
+    line-height: 29px;
+  }
+}
