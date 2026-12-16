@@ -103,10 +103,3 @@
     margin-top: auto;
   }
 }
-
-/* Escritorio: la paginación sigue a la lista (si se empuja al fondo queda un hueco) */
-@media (min-width: 1024px) {
-  .pagination {
-    margin-top: 0;
-  }
-}

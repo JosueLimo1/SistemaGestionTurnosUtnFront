@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { api, errorMessage } from '../../../api';
 import { useWorker } from '../../../auth/SessionContext';
 import { Button } from '../../../components/ui/Button';
@@ -7,10 +6,9 @@ import { Input } from '../../../components/ui/Form';
 import { useToast } from '../../../components/ui/Toast';
 import styles from './NotaNueva.module.css';
 
-/** "Agregar notas" (CU Gestión de Notas — flujo básico). */
+/** "Agregar notas" (CU Gestión de Notas — flujo básico): una sola card con el campo y el botón. */
 export default function NotaNueva() {
   const worker = useWorker();
-  const navigate = useNavigate();
   const toast = useToast();
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -24,6 +22,7 @@ export default function NotaNueva() {
       toast('NOTA AGREGADA', { detail: `ID ${String(n.number).padStart(3, '0')} · ${n.name}` });
       setName('');
     } catch (e) {
+      // Con el campo vacío la API responde "El nombre de la nota es obligatorio."
       setError(errorMessage(e));
     } finally {
       setSaving(false);
@@ -32,14 +31,6 @@ export default function NotaNueva() {
 
   return (
     <main className={styles.main}>
-      <section className={styles.intro}>
-        <h1 className={styles.title}>AGREGAR UNA NUEVA NOTA</h1>
-        <p className={styles.subtitle}>Registrá una nueva nota para la gestión de turnos.</p>
-        <hr className={styles.rule} />
-        <Button variant="outline" size="modal" onClick={() => navigate('/worker/notas')}>
-          VOLVER A NOTAS
-        </Button>
-      </section>
       <form
         className={styles.form}
         onSubmit={(e) => {
@@ -47,11 +38,13 @@ export default function NotaNueva() {
           void save();
         }}
       >
-        <h2 className={styles.formTitle}>AGREGAR NOTA</h2>
-        <Input label="Nombre Nota" placeholder="Ej: Ampliación de cupo" value={name} onChange={(e) => setName(e.target.value)} error={error} autoFocus />
-        <Button type="submit" variant="primary" block disabled={saving || !name.trim()}>
-          {saving ? 'AGREGANDO…' : 'AGREGAR'}
-        </Button>
+        <h1 className={styles.formTitle}>AGREGAR NOTA</h1>
+        <div className={styles.fields}>
+          <Input label="Nombre Nota" placeholder="Ej: Ampliación de cupo" value={name} onChange={(e) => setName(e.target.value)} error={error} autoFocus />
+          <Button type="submit" variant="primary" block disabled={saving}>
+            {saving ? 'AGREGANDO…' : 'AGREGAR'}
+          </Button>
+        </div>
       </form>
     </main>
   );
