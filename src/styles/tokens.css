@@ -91,7 +91,33 @@
   --page-gap: 20px;     /* separación entre cards apiladas */
 
   /* Escala general de la interfaz (1 = tamaño del Figma) */
-  --ui-scale: 1;
+  --ui-scale: 0.85;
+}
+
+/*
+ * Celular. El Figma móvil es un marco de 700 px con los mismos tamaños de letra que el de
+ * escritorio; en un celular real (~375 px) entra casi a la mitad, así que se escala todo y se
+ * suben los mínimos de letra para que nada quede ilegible.
+ */
+@media (max-width: 1023px) {
+  :root {
+    --ui-scale: 0.8;
+  }
+}
+
+@media (max-width: 479px) {
+  :root {
+    --ui-scale: 0.6;
+
+    --fs-10: 18px;
+    --fs-11: 18px;
+    --fs-12: 18px;
+    --fs-13: 18px;
+    --fs-14: 20px;
+    --fs-15: 20px;
+    --fs-16: 22px;
+    --fs-18: 24px;
+  }
 }
 
 /*
